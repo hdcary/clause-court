@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="条款法庭 Clause Court：条款级矛盾定位、分块独立打分、多 embedding 召回与自定义重排。" />
+  <meta name="color-scheme" content="light dark" />
+  <title>条款法庭 · Clause Court</title>
+  <script src="theme-boot.js"></script>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjMDcwOTBkIi8+PHRleHQgeD0iNTAiIHk9IjcyIiBmb250LXNpemU9IjYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZDhiMjVmIj7CpzwvdGV4dD48L3N2Zz4=" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="site-tokens.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">§</div>
+        <div class="brand-copy">
+          <div class="eyebrow">CLAUSE COURT / 02</div>
+          <h1>条款法庭 <span>Clause Court</span></h1>
+          <p>条款级矛盾定位 · 双向量召回 · 自定义重排</p>
+        </div>
+      </div>
+      <div class="top-meta">
+        <div class="engine-pill" id="indexPill"><span class="pill-dot"></span><span id="indexPillText">回放数据载入中…</span></div>
+        <div class="engine-pill" id="llmPill"><span class="pill-dot"></span><span id="llmPillText">回放数据载入中…</span></div>
+        <div class="theme-switch" id="themeSwitch" role="group" aria-label="外观主题">
+          <button type="button" data-theme-choice="light" title="浅色主题" aria-label="浅色主题" aria-pressed="false">浅色</button>
+          <button type="button" data-theme-choice="dark" title="深色主题" aria-label="深色主题" aria-pressed="false">深色</button>
+          <button type="button" data-theme-choice="system" title="跟随系统" aria-label="跟随系统" aria-pressed="true" class="active">随系统</button>
+        </div>
+        <div class="role-switch" id="roleSwitch" role="group" aria-label="庭审视角">
+          <button type="button" data-role="sales">销售视角</button>
+          <button type="button" data-role="risk" class="active" aria-pressed="true">风控视角</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="query-deck" aria-label="审理问题">
+      <div class="query-row">
+        <div class="query-kicker">
+          <span>CASE FILE</span>
+          <b>001</b>
+        </div>
+        <label class="query-input-wrap" for="questionInput">
+          <span class="query-sigil" aria-hidden="true">§</span>
+          <input id="questionInput" type="text" spellcheck="false" autocomplete="off"
+            value="蓝桥制造申请200万授信60天账期，能不能批？"
+            placeholder="输入授信 / 账期问题，例如：蓝桥制造申请200万授信60天账期，能不能批？" />
+          <span class="enter-hint">↵</span>
+        </label>
+        <button class="run-btn" id="runBtn" type="button">
+          <span class="run-btn-label">开庭审理</span>
+          <span class="run-btn-mark" aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <div class="query-options">
+        <div class="preset-group" role="group" aria-label="预置案件">
+          <span class="option-label">预置案件</span>
+          <button class="preset active" type="button" data-q="蓝桥制造申请200万授信60天账期，能不能批？">① 200 万 · 60 天</button>
+          <button class="preset" type="button" data-q="蓝桥制造申请200万授信，账期能不能放宽到90天？">② 账期放宽至 90 天</button>
+        </div>
+        <div class="switch-group" role="group" aria-label="向量模型">
+          <span class="option-label">向量模型</span>
+          <button class="switch active" type="button" data-embedding="both">v4 + v3</button>
+          <button class="switch" type="button" data-embedding="v4">v4</button>
+          <button class="switch" type="button" data-embedding="v3">v3</button>
+        </div>
+        <div class="switch-group" role="group" aria-label="重排方式">
+          <span class="option-label">重排</span>
+          <button class="switch active" type="button" data-rerank="llm">LLM 重排</button>
+          <button class="switch" type="button" data-rerank="heuristic">启发式</button>
+        </div>
+        <div class="intent-readout" id="intentReadout">
+          <span>识别要素</span>
+          <b id="intentText">等待开庭</b>
+        </div>
+      </div>
+      <div class="stale-note hidden" id="staleNote">配置已变更 · 重新开庭后生效</div>
+    </section>
+
+    <section class="intake-deck" id="intakeDeck" aria-label="材料导入">
+      <div class="intake-head">
+        <div>
+          <div class="eyebrow">MATERIAL INTAKE</div>
+          <h2>材料导入 <span>PDF · Word · PPT · 图片 · 文本</span></h2>
+        </div>
+        <div class="intake-hint">解析 → 条款分块 → v4 / v3 双向量 → 写入索引</div>
+      </div>
+      <div class="intake-grid">
+        <div class="intake-drop" id="intakeDrop" role="button" tabindex="0" aria-label="选择或拖入材料文件">
+          <input id="intakeInput" type="file" multiple hidden
+            accept=".pdf,.docx,.doc,.pptx,.txt,.md,.markdown,.csv,.log,.json,.png,.jpg,.jpeg,.webp,.gif,.bmp,.tif,.tiff" />
+          <span class="intake-sigil" aria-hidden="true">⇪</span>
+          <div class="intake-drop-copy">
+            <b>拖入材料，或点击选择文件</b>
+            <small>PDF · DOCX / DOC · PPTX · PNG / JPG 图片 OCR · TXT / MD / CSV；单文件 ≤ 15MB，单次 ≤ 6 个</small>
+          </div>
+          <span class="intake-count" id="intakeCount"></span>
+        </div>
+        <div class="intake-side">
+          <label class="intake-access">
+            <span>可见范围</span>
+            <select id="intakeAccess">
+              <option value="sales" selected>销售可见</option>
+              <option value="risk">仅风控</option>
+              <option value="public">公开</option>
+            </select>
+          </label>
+          <button class="intake-btn" id="intakeBtn" type="button">解析并向量化</button>
+        </div>
+      </div>
+      <div class="intake-samples" id="intakeSamples" hidden>
+        <span class="option-label">示例材料回放</span>
+        <button type="button" class="intake-sample" data-sample="pdf">PDF 授信政策</button>
+        <button type="button" class="intake-sample" data-sample="docx">Word 回访纪要</button>
+        <button type="button" class="intake-sample" data-sample="pptx">PPT 风控汇报</button>
+        <button type="button" class="intake-sample" data-sample="png">图片流水 OCR</button>
+        <button type="button" class="intake-sample" data-sample="txt">TXT 会议记录</button>
+        <span class="intake-sample-note">站点为录制回放，真实导入请在本机运行服务后操作</span>
+      </div>
+      <div class="intake-progress hidden" id="intakeProgress" aria-live="polite"></div>
+      <div class="intake-summary hidden" id="intakeSummary"></div>
+    </section>
+
+    <div class="warning-strip hidden" id="warningStrip" role="status"></div>
+
+    <section class="metrics" aria-label="审理指标">
+      <div class="metric"><span>扫描分块</span><b id="mScanned">—</b><small>SCANNED</small></div>
+      <div class="metric"><span>召回候选</span><b id="mCandidates">—</b><small>CANDIDATES</small></div>
+      <div class="metric"><span>采用证据</span><b id="mAdopted">—</b><small>ADOPTED</small></div>
+      <div class="metric"><span>条款冲突</span><b id="mContradictions" class="accent">—</b><small>CONFLICTS</small></div>
+      <div class="metric"><span>工具调用</span><b id="mTools">—</b><small>TRACE</small></div>
+      <div class="metric"><span>庭审耗时</span><b id="mElapsed">—</b><small>ELAPSED</small></div>
+    </section>
+
+    <main class="workspace">
+      <aside class="rail pipeline-rail" aria-label="审理流水线">
+        <div class="rail-title">
+          <span>PIPELINE</span>
+          <i class="live-dot" id="liveDot"></i>
+        </div>
+        <ol class="pipeline" id="pipeline">
+          <li data-stage="query">
+            <span class="stage-index">01</span>
+            <div class="stage-copy"><b>解析问题</b><small>等待</small></div>
+            <span class="stage-state"></span>
+          </li>
+          <li data-stage="retrieve">
+            <span class="stage-index">02</span>
+            <div class="stage-copy"><b>混合召回</b><small>等待</small></div>
+            <span class="stage-state"></span>
+          </li>
+          <li data-stage="rerank">
+            <span class="stage-index">03</span>
+            <div class="stage-copy"><b>证据重排</b><small>等待</small></div>
+            <span class="stage-state"></span>
+          </li>
+          <li data-stage="scan">
+            <span class="stage-index">04</span>
+            <div class="stage-copy"><b>冲突审查</b><small>等待</small></div>
+            <span class="stage-state"></span>
+          </li>
+          <li data-stage="verdict">
+            <span class="stage-index">05</span>
+            <div class="stage-copy"><b>引用裁决</b><small>等待</small></div>
+            <span class="stage-state"></span>
+          </li>
+        </ol>
+
+        <div class="rail-title secondary">
+          <span>RECALL CHANNELS</span>
+          <b id="candidateCount">—</b>
+        </div>
+        <div class="channels" id="channels">
+          <div class="channel" data-channel="bm25">
+            <div class="channel-head"><span>BM25</span><b>—</b></div>
+            <div class="channel-bar"><i></i></div>
+            <small>字面召回</small>
+          </div>
+          <div class="channel" data-channel="v4">
+            <div class="channel-head"><span>text-embedding-v4</span><b>—</b></div>
+            <div class="channel-bar"><i></i></div>
+            <small>1024 dim</small>
+          </div>
+          <div class="channel" data-channel="v3">
+            <div class="channel-head"><span>text-embedding-v3</span><b>—</b></div>
+            <div class="channel-bar"><i></i></div>
+            <small>1024 dim</small>
+          </div>
+        </div>
+        <p class="rail-note">RRF k=60 · 权重 v4 1.0 / v3 0.72</p>
+
+        <div class="legend">
+          <span><i class="legend-dot adv"></i>主张方</span>
+          <span><i class="legend-dot opp"></i>反对方</span>
+          <span><i class="legend-dot conflict"></i>条款冲突</span>
+        </div>
+      </aside>
+
+      <section class="center-col" aria-label="裁决与冲突">
+        <article class="verdict-card idle" id="verdictCard" aria-live="polite">
+          <div class="verdict-idle">
+            <div class="idle-seal" aria-hidden="true">§</div>
+            <div>
+              <div class="eyebrow">AWAITING SESSION</div>
+              <h2>等待开庭</h2>
+              <p>选择上方预置案件后开庭，系统将回放真实录制的条款检索、逐块打分与矛盾审查，并还原带引用的裁决。</p>
+              <div class="idle-chips">
+                <span>真实庭审回放</span><span>条款级 span</span><span>分块独立得分</span><span>双 embedding</span><span>自定义 rerank</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">CLAUSE CONFLICTS</div>
+            <h2>条款冲突</h2>
+          </div>
+          <span class="section-meta" id="conflictMeta">等待庭审</span>
+        </div>
+        <div class="conflict-list" id="conflictList">
+          <div class="empty-block">
+            <span class="empty-glyph">⇄</span>
+            <p>开庭后，主张方条款与反对方条款会在这里逐对出现，并高亮冲突原文。</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rail evidence-rail" aria-label="证据分块">
+        <div class="evidence-head">
+          <div>
+            <div class="eyebrow">EVIDENCE CHUNKS</div>
+            <h2>证据分块</h2>
+          </div>
+          <div class="view-toggle" role="group" aria-label="证据视图">
+            <button class="active" type="button" data-view="adopted">采用</button>
+            <button type="button" data-view="all">全部</button>
+          </div>
+        </div>
+        <div class="evidence-summary">
+          <span id="evidenceMeta">—</span>
+          <span class="side-count adv"><i></i><b id="advCount">0</b> 主张</span>
+          <span class="side-count opp"><i></i><b id="oppCount">0</b> 反对</span>
+        </div>
+        <div class="evidence-list" id="evidenceList">
+          <div class="empty-block compact">
+            <span class="empty-glyph">⌕</span>
+            <p>每个分块都会显示 BM25、v4、v3、RRF、rerank 与最终分。</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="tracebar" aria-label="工具调用轨迹">
+      <div class="trace-head">
+        <div>
+          <div class="eyebrow">TOOL TRACE</div>
+          <h2>工具调用</h2>
+        </div>
+        <span class="trace-hint">embed · hybrid_search · rerank · contradiction_verify · judge</span>
+      </div>
+      <div class="trace-list" id="traceList">
+        <div class="trace-empty">尚无工具调用</div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer-head">
+        <div>
+          <div class="eyebrow" id="drawerEyebrow">EVIDENCE DETAIL</div>
+          <h2 id="drawerTitle">分块详情</h2>
+        </div>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭详情">×</button>
+      </header>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

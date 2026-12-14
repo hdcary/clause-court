@@ -1,0 +1,702 @@
+{
+  "recorded_at": "2026-12-14T04:19:00.251Z",
+  "base": "Clause Court 本机真实导入录制",
+  "access_level": "sales",
+  "samples": {
+    "txt": {
+      "fileName": "供应商协调会会议记录.txt",
+      "ext": ".txt",
+      "size": 1021,
+      "events": [
+        {
+          "type": "file",
+          "data": {
+            "file": "供应商协调会会议记录.txt",
+            "stage": "parse",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "供应商协调会会议记录.txt",
+            "stage": "parse",
+            "status": "done",
+            "method": "纯文本读取",
+            "chars": 418,
+            "raw_chars": 418,
+            "truncated": false,
+            "warnings": []
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "供应商协调会会议记录.txt",
+            "stage": "chunk",
+            "status": "done",
+            "chunks": 6,
+            "title": "供应商协调会会议记录",
+            "doc_type": "contract"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "供应商协调会会议记录.txt",
+            "stage": "embed",
+            "status": "running",
+            "clauses": 6
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "供应商协调会会议记录.txt",
+            "stage": "embed",
+            "status": "done",
+            "ms": 1813,
+            "models": [
+              {
+                "label": "text-embedding-v4",
+                "dims": 1024
+              },
+              {
+                "label": "text-embedding-v3",
+                "dims": 1024
+              }
+            ]
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "供应商协调会会议记录.txt",
+            "stage": "index",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "供应商协调会会议记录.txt",
+            "stage": "index",
+            "status": "done"
+          }
+        },
+        {
+          "type": "doc",
+          "data": {
+            "doc_id": "imp-mxmriz95-0-dq0bd",
+            "file": "供应商协调会会议记录.txt",
+            "title": "供应商协调会会议记录",
+            "doc_type": "contract",
+            "access_level": "sales",
+            "method": "纯文本读取",
+            "chunks": 6,
+            "chars": 418,
+            "warnings": [],
+            "ms": 2347
+          }
+        },
+        {
+          "type": "stats",
+          "data": {
+            "index": {
+              "index": "clause-court-chunks",
+              "exists": true,
+              "chunks": 46,
+              "docs": 37,
+              "vectorFields": [
+                "emb_v4",
+                "emb_v3"
+              ]
+            }
+          }
+        },
+        {
+          "type": "done",
+          "data": {
+            "imported": [
+              {
+                "doc_id": "imp-mxmriz95-0-dq0bd",
+                "file_index": 0,
+                "file": "供应商协调会会议记录.txt",
+                "title": "供应商协调会会议记录",
+                "doc_type": "contract",
+                "access_level": "sales",
+                "method": "纯文本读取",
+                "chunks": 6,
+                "chars": 418,
+                "warnings": [],
+                "ms": 2347
+              }
+            ],
+            "failed": [],
+            "elapsed_ms": 2507
+          }
+        },
+        {
+          "type": "end",
+          "data": {}
+        }
+      ]
+    },
+    "docx": {
+      "fileName": "蓝桥制造_尽调回访纪要.docx",
+      "ext": ".docx",
+      "size": 3008,
+      "events": [
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_尽调回访纪要.docx",
+            "stage": "parse",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_尽调回访纪要.docx",
+            "stage": "parse",
+            "status": "done",
+            "method": "DOCX 解析",
+            "chars": 350,
+            "raw_chars": 350,
+            "truncated": false,
+            "warnings": []
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_尽调回访纪要.docx",
+            "stage": "chunk",
+            "status": "done",
+            "chunks": 6,
+            "title": "蓝桥制造 尽调回访纪要",
+            "doc_type": "risk"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_尽调回访纪要.docx",
+            "stage": "embed",
+            "status": "running",
+            "clauses": 6
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_尽调回访纪要.docx",
+            "stage": "embed",
+            "status": "done",
+            "ms": 495,
+            "models": [
+              {
+                "label": "text-embedding-v4",
+                "dims": 1024
+              },
+              {
+                "label": "text-embedding-v3",
+                "dims": 1024
+              }
+            ]
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_尽调回访纪要.docx",
+            "stage": "index",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_尽调回访纪要.docx",
+            "stage": "index",
+            "status": "done"
+          }
+        },
+        {
+          "type": "doc",
+          "data": {
+            "doc_id": "imp-mxmrj1kl-0-lrxp0",
+            "file": "蓝桥制造_尽调回访纪要.docx",
+            "title": "蓝桥制造 尽调回访纪要",
+            "doc_type": "risk",
+            "access_level": "sales",
+            "method": "DOCX 解析",
+            "chunks": 6,
+            "chars": 350,
+            "warnings": [],
+            "ms": 1321
+          }
+        },
+        {
+          "type": "stats",
+          "data": {
+            "index": {
+              "index": "clause-court-chunks",
+              "exists": true,
+              "chunks": 46,
+              "docs": 37,
+              "vectorFields": [
+                "emb_v4",
+                "emb_v3"
+              ]
+            }
+          }
+        },
+        {
+          "type": "done",
+          "data": {
+            "imported": [
+              {
+                "doc_id": "imp-mxmrj1kl-0-lrxp0",
+                "file_index": 0,
+                "file": "蓝桥制造_尽调回访纪要.docx",
+                "title": "蓝桥制造 尽调回访纪要",
+                "doc_type": "risk",
+                "access_level": "sales",
+                "method": "DOCX 解析",
+                "chunks": 6,
+                "chars": 350,
+                "warnings": [],
+                "ms": 1321
+              }
+            ],
+            "failed": [],
+            "elapsed_ms": 1655
+          }
+        },
+        {
+          "type": "end",
+          "data": {}
+        }
+      ]
+    },
+    "pptx": {
+      "fileName": "Q4_蓝桥制造_授信风险汇报.pptx",
+      "ext": ".pptx",
+      "size": 6122,
+      "events": [
+        {
+          "type": "file",
+          "data": {
+            "file": "Q4_蓝桥制造_授信风险汇报.pptx",
+            "stage": "parse",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "Q4_蓝桥制造_授信风险汇报.pptx",
+            "stage": "parse",
+            "status": "done",
+            "method": "PPTX 解析",
+            "chars": 224,
+            "raw_chars": 224,
+            "truncated": false,
+            "warnings": []
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "Q4_蓝桥制造_授信风险汇报.pptx",
+            "stage": "chunk",
+            "status": "done",
+            "chunks": 3,
+            "title": "Q4 蓝桥制造 授信风险汇报",
+            "doc_type": "risk"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "Q4_蓝桥制造_授信风险汇报.pptx",
+            "stage": "embed",
+            "status": "running",
+            "clauses": 3
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "Q4_蓝桥制造_授信风险汇报.pptx",
+            "stage": "embed",
+            "status": "done",
+            "ms": 366,
+            "models": [
+              {
+                "label": "text-embedding-v4",
+                "dims": 1024
+              },
+              {
+                "label": "text-embedding-v3",
+                "dims": 1024
+              }
+            ]
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "Q4_蓝桥制造_授信风险汇报.pptx",
+            "stage": "index",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "Q4_蓝桥制造_授信风险汇报.pptx",
+            "stage": "index",
+            "status": "done"
+          }
+        },
+        {
+          "type": "doc",
+          "data": {
+            "doc_id": "imp-mxmrj2ot-0-fbg2d",
+            "file": "Q4_蓝桥制造_授信风险汇报.pptx",
+            "title": "Q4 蓝桥制造 授信风险汇报",
+            "doc_type": "risk",
+            "access_level": "sales",
+            "method": "PPTX 解析",
+            "chunks": 3,
+            "chars": 224,
+            "warnings": [],
+            "ms": 732
+          }
+        },
+        {
+          "type": "stats",
+          "data": {
+            "index": {
+              "index": "clause-court-chunks",
+              "exists": true,
+              "chunks": 43,
+              "docs": 37,
+              "vectorFields": [
+                "emb_v4",
+                "emb_v3"
+              ]
+            }
+          }
+        },
+        {
+          "type": "done",
+          "data": {
+            "imported": [
+              {
+                "doc_id": "imp-mxmrj2ot-0-fbg2d",
+                "file_index": 0,
+                "file": "Q4_蓝桥制造_授信风险汇报.pptx",
+                "title": "Q4 蓝桥制造 授信风险汇报",
+                "doc_type": "risk",
+                "access_level": "sales",
+                "method": "PPTX 解析",
+                "chunks": 3,
+                "chars": 224,
+                "warnings": [],
+                "ms": 732
+              }
+            ],
+            "failed": [],
+            "elapsed_ms": 902
+          }
+        },
+        {
+          "type": "end",
+          "data": {}
+        }
+      ]
+    },
+    "png": {
+      "fileName": "蓝桥制造_对公流水截图.png",
+      "ext": ".png",
+      "size": 83174,
+      "events": [
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_对公流水截图.png",
+            "stage": "parse",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_对公流水截图.png",
+            "stage": "parse",
+            "status": "done",
+            "method": "图片 OCR（qwen3.5-ocr）",
+            "chars": 586,
+            "raw_chars": 586,
+            "truncated": false,
+            "warnings": []
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_对公流水截图.png",
+            "stage": "chunk",
+            "status": "done",
+            "chunks": 10,
+            "title": "蓝桥制造 对公流水截图",
+            "doc_type": "payment"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_对公流水截图.png",
+            "stage": "embed",
+            "status": "running",
+            "clauses": 10
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_对公流水截图.png",
+            "stage": "embed",
+            "status": "done",
+            "ms": 426,
+            "models": [
+              {
+                "label": "text-embedding-v4",
+                "dims": 1024
+              },
+              {
+                "label": "text-embedding-v3",
+                "dims": 1024
+              }
+            ]
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_对公流水截图.png",
+            "stage": "index",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "蓝桥制造_对公流水截图.png",
+            "stage": "index",
+            "status": "done"
+          }
+        },
+        {
+          "type": "doc",
+          "data": {
+            "doc_id": "imp-mxmrj5em-0-onx7y",
+            "file": "蓝桥制造_对公流水截图.png",
+            "title": "蓝桥制造 对公流水截图",
+            "doc_type": "payment",
+            "access_level": "sales",
+            "method": "图片 OCR（qwen3.5-ocr）",
+            "chunks": 10,
+            "chars": 586,
+            "warnings": [],
+            "ms": 10890
+          }
+        },
+        {
+          "type": "stats",
+          "data": {
+            "index": {
+              "index": "clause-court-chunks",
+              "exists": true,
+              "chunks": 50,
+              "docs": 37,
+              "vectorFields": [
+                "emb_v4",
+                "emb_v3"
+              ]
+            }
+          }
+        },
+        {
+          "type": "done",
+          "data": {
+            "imported": [
+              {
+                "doc_id": "imp-mxmrj5em-0-onx7y",
+                "file_index": 0,
+                "file": "蓝桥制造_对公流水截图.png",
+                "title": "蓝桥制造 对公流水截图",
+                "doc_type": "payment",
+                "access_level": "sales",
+                "method": "图片 OCR（qwen3.5-ocr）",
+                "chunks": 10,
+                "chars": 586,
+                "warnings": [],
+                "ms": 10890
+              }
+            ],
+            "failed": [],
+            "elapsed_ms": 10974
+          }
+        },
+        {
+          "type": "end",
+          "data": {}
+        }
+      ]
+    },
+    "pdf": {
+      "fileName": "授信政策补充通知_2026修订.pdf",
+      "ext": ".pdf",
+      "size": 285235,
+      "events": [
+        {
+          "type": "file",
+          "data": {
+            "file": "授信政策补充通知_2026修订.pdf",
+            "stage": "parse",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "授信政策补充通知_2026修订.pdf",
+            "stage": "parse",
+            "status": "done",
+            "method": "PDF 文本提取",
+            "chars": 437,
+            "raw_chars": 437,
+            "truncated": false,
+            "warnings": []
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "授信政策补充通知_2026修订.pdf",
+            "stage": "chunk",
+            "status": "done",
+            "chunks": 7,
+            "title": "授信政策补充通知 2026修订",
+            "doc_type": "policy"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "授信政策补充通知_2026修订.pdf",
+            "stage": "embed",
+            "status": "running",
+            "clauses": 7
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "授信政策补充通知_2026修订.pdf",
+            "stage": "embed",
+            "status": "done",
+            "ms": 751,
+            "models": [
+              {
+                "label": "text-embedding-v4",
+                "dims": 1024
+              },
+              {
+                "label": "text-embedding-v3",
+                "dims": 1024
+              }
+            ]
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "授信政策补充通知_2026修订.pdf",
+            "stage": "index",
+            "status": "running"
+          }
+        },
+        {
+          "type": "file",
+          "data": {
+            "file": "授信政策补充通知_2026修订.pdf",
+            "stage": "index",
+            "status": "done"
+          }
+        },
+        {
+          "type": "doc",
+          "data": {
+            "doc_id": "imp-mxmrjekz-0-ofcww",
+            "file": "授信政策补充通知_2026修订.pdf",
+            "title": "授信政策补充通知 2026修订",
+            "doc_type": "policy",
+            "access_level": "sales",
+            "method": "PDF 文本提取",
+            "chunks": 7,
+            "chars": 437,
+            "warnings": [],
+            "ms": 4641
+          }
+        },
+        {
+          "type": "stats",
+          "data": {
+            "index": {
+              "index": "clause-court-chunks",
+              "exists": true,
+              "chunks": 47,
+              "docs": 37,
+              "vectorFields": [
+                "emb_v4",
+                "emb_v3"
+              ]
+            }
+          }
+        },
+        {
+          "type": "done",
+          "data": {
+            "imported": [
+              {
+                "doc_id": "imp-mxmrjekz-0-ofcww",
+                "file_index": 0,
+                "file": "授信政策补充通知_2026修订.pdf",
+                "title": "授信政策补充通知 2026修订",
+                "doc_type": "policy",
+                "access_level": "sales",
+                "method": "PDF 文本提取",
+                "chunks": 7,
+                "chars": 437,
+                "warnings": [],
+                "ms": 4641
+              }
+            ],
+            "failed": [],
+            "elapsed_ms": 4845
+          }
+        },
+        {
+          "type": "end",
+          "data": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "clause-court",
+  "version": "1.0.0",
+  "private": true,
+  "description": "条款法庭 Clause Court — 条款级矛盾定位 / 分块打分 / 多 embedding / 自定义 rerank",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@elastic/elasticsearch": "^9.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "word-extractor": "^1.0.4"
+  }
+}

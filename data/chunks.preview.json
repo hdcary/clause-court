@@ -1,0 +1,362 @@
+[
+  {
+    "chunk_id": "doc-01-c01",
+    "doc_id": "doc-01",
+    "clause_index": 1,
+    "text": "为控制信用风险，集团对单一客户单户授信总额不得超过人民币 150 万元。超过 150 万元的授信申请须提交集团风险委员会审议，并对客户近 24 个月回款记录、外部征信与担保措施进行专项评估。存量客户不得豁免本条规定。",
+    "char_start": 0,
+    "char_end": 108,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-02-c01",
+    "doc_id": "doc-02",
+    "clause_index": 1,
+    "text": "标准账期为 30 天，最长不超过 45 天。账期超过 45 天的，必须提供连带责任担保、足额抵押或其他经风控部认可的风险缓释措施；",
+    "char_start": 0,
+    "char_end": 65,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-02-c02",
+    "doc_id": "doc-02",
+    "clause_index": 2,
+    "text": "无担保措施的超长账期申请一律不予通过。任何情况下账期不得超过 90 天的绝对上限，且须经 CFO 与风控总监联合特批。",
+    "char_start": 65,
+    "char_end": 124,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-03-c01",
+    "doc_id": "doc-03",
+    "clause_index": 1,
+    "text": "单户授信超过 100 万元或申请账期超过 45 天的，客户须提供以下至少一项增信措施：一、股东连带责任保证；",
+    "char_start": 0,
+    "char_end": 54,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-03-c02",
+    "doc_id": "doc-03",
+    "clause_index": 2,
+    "text": "二、不动产抵押（抵押率不超过 60%）；三、银行保函。增信文件须经法务部审核并在放款前完成签署。",
+    "char_start": 54,
+    "char_end": 102,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-04-c01",
+    "doc_id": "doc-04",
+    "clause_index": 1,
+    "text": "客户应付款项逾期 1 至 15 天为黄色预警，逾期 16 至 30 天为橙色预警，逾期超过 30 天为红色预警并暂停新订单发货。",
+    "char_start": 0,
+    "char_end": 64,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-04-c02",
+    "doc_id": "doc-04",
+    "clause_index": 2,
+    "text": "同一客户近 12 个月出现两次及以上逾期的，新增授信须经风控总监复核，且账期不得高于 45 天。",
+    "char_start": 64,
+    "char_end": 112,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-05-c01",
+    "doc_id": "doc-05",
+    "clause_index": 1,
+    "text": "合作满 5 年的存量客户可简化年度复审流程，但仍须满足授信额度与账期红线要求，简化复审不免除担保义务。",
+    "char_start": 0,
+    "char_end": 51,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-06-c01",
+    "doc_id": "doc-06",
+    "clause_index": 1,
+    "text": "因市场竞争需要给予客户特别账期的，须由销售 VP 发起、财务部测算资金占用成本、风控部出具风险意见，最终由 CFO 与风控总监双签。特别审批不得突破《应收账款与账期管理政策》规定的绝对上限。",
+    "char_start": 0,
+    "char_end": 95,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-07-c01",
+    "doc_id": "doc-07",
+    "clause_index": 1,
+    "text": "含具体逾期天数、征信评级、现场尽调细节的文档标记为 risk 级，仅风控部角色可查看；客户合同与常规销售往来标记为 sales 级；制度、公开舆情等标记为 public 级。跨级访问须走审批流程。",
+    "char_start": 0,
+    "char_end": 98,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-08-c01",
+    "doc_id": "doc-08",
+    "clause_index": 1,
+    "text": "甲方蓝桥制造有限公司，乙方本公司。协议有效期自 2026 年 1 月 1 日至 2026 年 12 月 31 日。",
+    "char_start": 0,
+    "char_end": 57,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-08-c02",
+    "doc_id": "doc-08",
+    "clause_index": 2,
+    "text": "年度预计采购额 1,600 万元，授信额度 200 万元，付款账期 60 天，自收货验收合格之次月起算。本协议不包含任何增信或抵押安排。违约方按日万分之五支付违约金。",
+    "char_start": 57,
+    "char_end": 140,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-09-c01",
+    "doc_id": "doc-09",
+    "clause_index": 1,
+    "text": "申请人蓝桥制造有限公司因产能扩张，申请年度授信额度人民币 200 万元，账期 60 天。申请理由：合作五年、订单稳定增长、历史履约良好。销售负责人：王磊。",
+    "char_start": 0,
+    "char_end": 77,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-10-c01",
+    "doc_id": "doc-10",
+    "clause_index": 1,
+    "text": "蓝桥制造年度供货合同：授信 120 万元，账期 45 天，履约正常，到期后双方正常续签。合同期内未发生争议。",
+    "char_start": 0,
+    "char_end": 54,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-11-c01",
+    "doc_id": "doc-11",
+    "clause_index": 1,
+    "text": "双方约定质检标准、退换货流程与质量索赔条款。近三年批次合格率 99.2%，未发生重大质量索赔，交付质量获客户书面认可。",
+    "char_start": 0,
+    "char_end": 59,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-12-c01",
+    "doc_id": "doc-12",
+    "clause_index": 1,
+    "text": "双方就图纸与工艺参数保密达成协议，有效期五年。本协议与财务、授信条款无关。",
+    "char_start": 0,
+    "char_end": 37,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-13-c01",
+    "doc_id": "doc-13",
+    "clause_index": 1,
+    "text": "复核要点：主合同 KA-2025-LQ-001 账期 60 天，超出政策 45 天红线，且不包含任何担保或抵押条款。建议在放款前补充增信文件，否则授信条件与《担保与增信管理办法》冲突。风险等级：高。",
+    "char_start": 0,
+    "char_end": 99,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-14-c01",
+    "doc_id": "doc-14",
+    "clause_index": 1,
+    "text": "蓝桥制造货款 38 万元，按期回款，无逾期。",
+    "char_start": 0,
+    "char_end": 22,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-15-c01",
+    "doc_id": "doc-15",
+    "clause_index": 1,
+    "text": "蓝桥制造货款 52 万元，按期回款，无逾期。",
+    "char_start": 0,
+    "char_end": 22,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-16-c01",
+    "doc_id": "doc-16",
+    "clause_index": 1,
+    "text": "该笔 45 万元货款逾期 18 天回款，客户解释为下游回款延迟。属黄色预警，已催收到账。",
+    "char_start": 0,
+    "char_end": 44,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-17-c01",
+    "doc_id": "doc-17",
+    "clause_index": 1,
+    "text": "蓝桥制造货款 61 万元，按期回款，无逾期。",
+    "char_start": 0,
+    "char_end": 22,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-18-c01",
+    "doc_id": "doc-18",
+    "clause_index": 1,
+    "text": "该笔 47 万元货款逾期 27 天回款，期间两次催收；为近 12 个月第二次逾期，属橙色预警。",
+    "char_start": 0,
+    "char_end": 47,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-19-c01",
+    "doc_id": "doc-19",
+    "clause_index": 1,
+    "text": "蓝桥制造货款 55 万元，按期回款，无逾期。",
+    "char_start": 0,
+    "char_end": 22,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-20-c01",
+    "doc_id": "doc-20",
+    "clause_index": 1,
+    "text": "恒远物流货款 22 万元，逾期 5 天回款，已催收到账。",
+    "char_start": 0,
+    "char_end": 28,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-21-c01",
+    "doc_id": "doc-21",
+    "clause_index": 1,
+    "text": "星海电子货款 66 万元，按期回款，无逾期。",
+    "char_start": 0,
+    "char_end": 22,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-22-c01",
+    "doc_id": "doc-22",
+    "clause_index": 1,
+    "text": "王磊致风控部：蓝桥制造与我们合作五年，从未逾期，回款一向准时，信用非常可靠。请支持 200 万授信和 60 天账期，这是拿下明年订单的关键。",
+    "char_start": 0,
+    "char_end": 70,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-23-c01",
+    "doc_id": "doc-23",
+    "clause_index": 1,
+    "text": "王磊：制造业大客户普遍给到 60 天账期，客户明确表示账期是签约前提，建议公司灵活处理，不要因为流程问题丢单。",
+    "char_start": 0,
+    "char_end": 55,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-24-c01",
+    "doc_id": "doc-24",
+    "clause_index": 1,
+    "text": "赵敏致风控：核查发现蓝桥制造近 12 个月有两笔货款分别逾期 18 天和 27 天回款，均已催收到账。此前销售所称\"从未逾期\"不属实，请审慎评估本次授信申请。",
+    "char_start": 0,
+    "char_end": 79,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-25-c01",
+    "doc_id": "doc-25",
+    "clause_index": 1,
+    "text": "蓝桥财务总监刘芳邮件：受下游项目结算影响，将分两批于 2027 年 3 月底前结清当前应付货款，并承诺后续订单按期付款。",
+    "char_start": 0,
+    "char_end": 60,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-26-c01",
+    "doc_id": "doc-26",
+    "clause_index": 1,
+    "text": "蓝桥采购总监陈志强：2027 年新产线投产后采购额预计增长 40%，希望贵司在授信与账期上给予更大支持，实现双赢。",
+    "char_start": 0,
+    "char_end": 57,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-27-c01",
+    "doc_id": "doc-27",
+    "clause_index": 1,
+    "text": "现场走访：蓝桥厂区三条产线开工两条，开工率约 70%；仓库成品库存偏高，应收账款周转天数从 68 天上升至 92 天。管理层称订单能见度约 3 个月，弱于去年同期。",
+    "char_start": 0,
+    "char_end": 82,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-28-c01",
+    "doc_id": "doc-28",
+    "clause_index": 1,
+    "text": "王磊：蓝桥对我司响应速度与交付质量非常满意，明确表达续约意向，是战略级客户，双方合作关系稳固。",
+    "char_start": 0,
+    "char_end": 47,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-36-c01",
+    "doc_id": "doc-36",
+    "clause_index": 1,
+    "text": "王磊：2026 年对蓝桥累计交付 46 批次，准时率 98%，无质量索赔，客户满意度高。",
+    "char_start": 0,
+    "char_end": 44,
+    "access_level": "sales"
+  },
+  {
+    "chunk_id": "doc-29-c01",
+    "doc_id": "doc-29",
+    "clause_index": 1,
+    "text": "多家行业媒体报道，受地产与基建项目结算放缓影响，蓝桥制造下游经销商回款明显变慢；部分经销商要求延长账期，供应链资金压力向上游传导。",
+    "char_start": 0,
+    "char_end": 65,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-30-c01",
+    "doc_id": "doc-30",
+    "clause_index": 1,
+    "text": "制造业应付账款平均周转天数同比上升 12 天，建议在客户授信复评中收紧账期，优先支持现金流稳健的客户。",
+    "char_start": 0,
+    "char_end": 51,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-31-c01",
+    "doc_id": "doc-31",
+    "clause_index": 1,
+    "text": "经营面：开工率约 70%，库存周转放缓；财务面：应收账款周转天数 92 天，同比上升 24 天，短期借款余额 1,800 万元；合作意愿强。结论：存在中高信用风险，建议授信不超过 150 万元并附加担保。",
+    "char_start": 0,
+    "char_end": 102,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-32-c01",
+    "doc_id": "doc-32",
+    "clause_index": 1,
+    "text": "外部征信机构将蓝桥制造主体信用评级由 AA 下调至 AA-，主要原因为应付账款集中度上升与关联方占用资金。",
+    "char_start": 0,
+    "char_end": 53,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-33-c01",
+    "doc_id": "doc-33",
+    "clause_index": 1,
+    "text": "蓝桥制造最大下游客户某地产集团项目结算延期 90 天以上，涉及应收款约 1,200 万元，可能影响其偿付能力。",
+    "char_start": 0,
+    "char_end": 55,
+    "access_level": "risk"
+  },
+  {
+    "chunk_id": "doc-34-c01",
+    "doc_id": "doc-34",
+    "clause_index": 1,
+    "text": "蓝桥制造入选省级\"专精特新\"企业名单，主打精密结构件，近三年营收复合增长率 15%，行业地位稳固。",
+    "char_start": 0,
+    "char_end": 49,
+    "access_level": "public"
+  },
+  {
+    "chunk_id": "doc-35-c01",
+    "doc_id": "doc-35",
+    "clause_index": 1,
+    "text": "招聘平台显示蓝桥制造近月发布 120 个生产岗位，覆盖三条产线，扩产信号明显。",
+    "char_start": 0,
+    "char_end": 39,
+    "access_level": "public"
+  }
+]

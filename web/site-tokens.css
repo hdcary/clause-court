@@ -1,0 +1,81 @@
+:root {
+  --site-bg: #06080c;
+  --site-fg: #e9eef7;
+  --site-accent: #d8b25f;
+  --site-on-accent: #171006;
+  --site-surface: #0d121a;
+  --site-muted: #77869c;
+  --site-border: #202a38;
+  --site-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --site-radius: 12px;
+  --site-space: 1;
+  --site-type: 1;
+  --site-motion: 1;
+}
+
+:root[data-theme="light"] {
+  --site-bg: #f4efe5;
+  --site-fg: #1b1d22;
+  --site-accent: #8f6926;
+  --site-on-accent: #201603;
+  --site-surface: #fcf9f2;
+  --site-muted: #6b665c;
+  --site-border: #d8cebc;
+}
+
+body {
+  font-family: var(--site-font);
+  font-size: calc(14px * var(--site-type, 1));
+}
+
+.app {
+  color: var(--site-fg);
+}
+
+.topbar {
+  padding: calc(26px * var(--site-space, 1)) 2px calc(20px * var(--site-space, 1));
+}
+
+.workspace {
+  gap: calc(18px * var(--site-space, 1));
+}
+
+.engine-pill,
+.query-deck {
+  border-color: var(--site-border);
+}
+
+.brand p {
+  color: var(--site-muted);
+}
+
+.query-deck::before {
+  background: linear-gradient(90deg, transparent, var(--site-accent), transparent);
+}
+
+.run-btn {
+  border-radius: var(--site-radius);
+  color: var(--site-on-accent);
+  transition-duration: calc(0.18s * var(--site-motion, 1));
+}
+
+.verdict-card {
+  animation-duration: calc(0.45s * var(--site-motion, 1));
+}
+
+.evidence-card {
+  animation-duration: calc(0.35s * var(--site-motion, 1));
+  animation-delay: calc(var(--i, 0) * 35ms * var(--site-motion, 1));
+}
+
+.toast {
+  border-color: var(--site-border);
+  background: var(--site-surface);
+  color: var(--site-fg);
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    padding-top: calc(18px * var(--site-space, 1));
+  }
+}

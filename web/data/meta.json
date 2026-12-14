@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-12-14T03:43:55.147Z",
+  "index": {
+    "index": "clause-court-chunks",
+    "exists": true,
+    "chunks": 40,
+    "docs": 36,
+    "vectorFields": [
+      "emb_v4",
+      "emb_v3"
+    ]
+  },
+  "embeddings": [
+    {
+      "key": "v4",
+      "label": "text-embedding-v4",
+      "model": "text-embedding-v4",
+      "field": "emb_v4",
+      "dims": 1024
+    },
+    {
+      "key": "v3",
+      "label": "text-embedding-v3",
+      "model": "text-embedding-v3",
+      "field": "emb_v3",
+      "dims": 1024
+    }
+  ],
+  "llm": {
+    "configured": true,
+    "model": "qwen3.6-flash"
+  },
+  "roles": {
+    "risk": [
+      "public",
+      "sales",
+      "risk"
+    ],
+    "sales": [
+      "public",
+      "sales"
+    ]
+  }
+}
